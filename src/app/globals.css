@@ -128,3 +128,114 @@
     @apply font-sans;
   }
 }
+/* ---------- Portal: tema e animações ---------- */
+:root {
+  /* Paleta lecythm: preto-vinho -> vermelho -> brasa */
+  --black-red: #140000;
+  --maroon: #4a0606;
+  --crimson: #8f0a0a;
+  --red: #c40000;
+  --glow: #ff3d1a;
+  --brand: var(--red);
+  --brand-dark: var(--black-red);
+  --ink: #27272a;
+  --muted-ink: #71717b;
+  --page: #f9fafb;
+}
+body {
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  background: var(--page);
+  color: var(--ink);
+}
+.section-title {
+  color: var(--brand);
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: lowercase;
+  border-bottom: 1px solid var(--brand);
+  padding-bottom: 0.25rem;
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.reveal {
+  opacity: 0;
+  animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+.zoom-img { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+.card:hover .zoom-img { transform: scale(1.05); }
+.card:hover .card-title { color: var(--brand); }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+.live-dot { animation: pulse-dot 1.4s ease-in-out infinite; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .marquee-track, .live-dot { animation: none; opacity: 1; }
+  .zoom-img { transition: none; }
+}
+
+
+/* Fundos com as imagens da marca (vermelho sobre preto) */
+.bg-palette {
+  background: linear-gradient(180deg, rgb(20 0 0 / 0.55), rgb(20 0 0 / 0.75)),
+    url("/brand/bg-streaks.png") center / cover, var(--black-red);
+}
+.bg-palette-soft {
+  background: linear-gradient(180deg, rgb(20 0 0 / 0.7), rgb(20 0 0 / 0.92)),
+    url("/brand/bg-wave.webp") center / cover, var(--black-red);
+}
+
+/* Navbar */
+.nav-shell {
+  backdrop-filter: saturate(160%) blur(14px);
+}
+.nav-link {
+  position: relative;
+  padding: 0.5rem 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 0.78);
+  transition: color 0.2s;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: var(--glow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover,
+.nav-link[aria-current="page"] { color: #fff; }
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after { transform: scaleX(1); }
+.glow-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glow), transparent);
+  opacity: 0.8;
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+.menu-panel { animation: menu-in 0.25s ease-out; }
+.prose-news p { margin-top: 1.25rem; font-size: 1.125rem; line-height: 1.8; color: #3f3f46; }

@@ -4,6 +4,7 @@ import "./globals.css";
 import { SITE } from "@/lib/site";
 import { Header } from "@/components/portal/header";
 import { Footer } from "@/components/portal/footer";
+import { Newsletter } from "@/components/portal/newsletter";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -24,6 +25,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <Header />
         <div className="flex-1">{children}</div>
+        <Newsletter />
         <Footer />
       </body>
     </html>

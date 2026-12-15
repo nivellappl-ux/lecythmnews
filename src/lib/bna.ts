@@ -49,3 +49,31 @@ export function formatKz(value: number): string {
     maximumFractionDigits: 2,
   }).format(value);
 }
+
+export type HistoryPoint = { date: string; value: number };
+
+type HistoryResponse = {
+  genericResponse?: { taxa: number; data: string }[];
+};
+
+// Taxa de referência de venda dos últimos 12 meses, uma por dia útil.
+export async function getHistory(code: string): Promise<HistoryPoint[]> {
+  try {
+    const res = await fetch(
+      `https://www.bna.ao/service/rest/taxas/get/evolucao/taxa?moeda=${code.toLowerCase()}&tipocambio=b&numeromeses=12`,
+      { next: { revalidate: 3600 }, signal: AbortSignal.timeout(10000) },
+    );
+    if (!res.ok) return [];
+    const json = (await res.json()) as HistoryResponse;
+    return (json.genericResponse ?? [])
+      .map((r) => ({ date: r.data, value: r.taxa }))
+      .sort((a, b) => a.date.localeCompare(b.date));
+  } catch {
+    return [];
+  }
+}
+
+export async function getAllHistory(codes: string[]): Promise<Record<string, HistoryPoint[]>> {
+  const entries = await Promise.all(codes.map(async (c) => [c, await getHistory(c)] as const));
+  return Object.fromEntries(entries.filter(([, h]) => h.length > 1));
+}

@@ -4,6 +4,7 @@ import { getUpcoming, getResults } from "@/lib/football";
 import { CATEGORIES } from "@/lib/site";
 import { ArticleCard, ArticleRow, Thumb } from "@/components/portal/article-card";
 import { MatchStrip } from "@/components/portal/matches";
+import { RadarSection } from "@/components/portal/radar-section";
 
 export const revalidate = 600;
 
@@ -50,6 +51,8 @@ export default async function Home() {
       ) : (
         <p className="py-20 text-center text-zinc-500">As notícias estão temporariamente indisponíveis.</p>
       )}
+
+      <RadarSection />
 
       <section>
         <div className="flex items-end justify-between">

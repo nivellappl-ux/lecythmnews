@@ -1,5 +1,6 @@
 import { formatKz, getRates } from "@/lib/bna";
 import { getWeather } from "@/lib/weather";
+import { RadarSection } from "@/components/portal/radar-section";
 
 export const revalidate = 900;
 export const metadata = { title: "Câmbio e clima" };
@@ -24,6 +25,7 @@ export default async function Cambio() {
           {!rates.length && <p className="text-sm text-zinc-500">Câmbio indisponível neste momento.</p>}
         </div>
       </section>
+      <RadarSection title="converter e histórico" />
       <section>
         <h2 className="section-title">clima</h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

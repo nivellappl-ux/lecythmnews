@@ -50,3 +50,6 @@ temp/
 
 # Config local do Claude
 .claude/
+
+# Subscritores guardados localmente
+data/
